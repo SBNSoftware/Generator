@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<alg_conf>
+
+<!--
+Configuration for genie::NCGammaNonResPXSec: non-resonant NC single-photon
+production. NP + CNP + piEx follow Wang, Alvarez-Ruso and Nieves, PRC 89, 015503 (2014);
+omega and rho exchange follow R. J. Hill, PRD 81, 013008 (2010). Defaults are the
+values used in those papers. Hill notes the omega/rho form factors are crude and
+should be varied over a generous range for uncertainty estimates.
+
+Name                       Type    Optional  Comment                                   Default
+..............................................................................................
+WeinbergAngle              double  No        from CommonParam (WeakInt)
+NCGammaNonRes-Ma           double  Yes       nucleon axial dipole mass (GeV)           1.0
+NCGammaNonRes-Mv           double  Yes       nucleon vector dipole mass (GeV)          0.84
+NCGammaNonRes-gA           double  Yes       axial coupling                            1.267
+NCGammaNonRes-fpi          double  Yes       pion decay constant (GeV)                 0.0924
+NCGammaNonRes-GEn-a        double  Yes       G_E^n parametrization (Krutov-Troitsky)   0.942
+NCGammaNonRes-GEn-b        double  Yes                                                 4.61
+NCGammaNonRes-DoNP         bool    Yes       nucleon-pole + crossed nucleon-pole terms true
+NCGammaNonRes-DoPiEx       bool    Yes       anomalous t-channel pi0 exchange term     true
+NCGammaNonRes-DoOmegaEx    bool    Yes       anomalous t-channel omega exchange term   true
+NCGammaNonRes-DoRhoEx      bool    Yes       anomalous t-channel rho0 exchange term    true
+NCGammaNonRes-MesonInterference bool Yes     coherent omega/rho + NP sum; false adds
+                                             |omega+rho|^2 incoherently (as Hill)      true
+NCGammaNonRes-gOmegaNN     double  Yes       omega-N-N coupling                        10.
+NCGammaNonRes-gPrime       double  Yes       omega-Z-gamma coupling g' (3g'/2 = g_wNN) 6.6667
+NCGammaNonRes-gRho         double  Yes       rho-Z-gamma coupling g                    6.
+NCGammaNonRes-gRhoNN       double  Yes       rho-N-N coupling (g/2)                    3.
+NCGammaNonRes-MAnom        double  Yes       meson-Z-gamma form factor mass (GeV)      1.2
+NCGammaNonRes-LambdaNN     double  Yes       meson-N-N form factor mass (GeV)          1.5
+NCGammaNonRes-EgammaMin    double  Yes       photon energy cut (GeV), infrared cutoff  0.005
+NCGammaNonRes-IntRelTol    double  Yes       relative tolerance of Integral()          1E-3
+NCGammaNonRes-IntMaxEval   int     Yes       max evaluations per Integral()            2000000
+-->
+
+  <param_set name="Default">
+    <param type="string" name="CommonParam"> WeakInt </param>
+    <param type="double" name="NCGammaNonRes-EgammaMin"> 0.005 </param>
+  </param_set>
+
+</alg_conf>

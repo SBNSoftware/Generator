@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<alg_conf>
+
+<!--
+Configuration for genie::NCGammaNonResGenerator.
+
+Name                   Type    Optional  Comment                                         Default
+................................................................................................
+MaxXSec-SafetyFactor   double  Yes       multiplies the scanned maximum weight           1.5
+MaxXSec-NScan          int     Yes       random points used to find the maximum weight   20000
+MaxXSec-EvBinWidth     double  Yes       energy bin width of the max-weight cache (GeV)  0.02
+MaxIterations          int     Yes       accept/reject attempts per event                1000000
+DoPauliBlocking        bool    Yes       resample kinematics with |p_N'| < k_F          true
+-->
+
+  <param_set name="Default">
+  </param_set>
+
+</alg_conf>

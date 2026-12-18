@@ -57,6 +57,7 @@
    <config alg="genie::DMETargetRemnantGenerator">       DMETargetRemnantGenerator.xml       </config>
    <config alg="genie::RSPPResonanceSelector">           RSPPResonanceSelector.xml           </config>
    <config alg="genie::AMNuGammaGenerator">              AMNuGammaGenerator.xml              </config>
+   <config alg="genie::NCGammaNonResGenerator">          NCGammaNonResGenerator.xml          </config>
    <config alg="genie::MECGenerator">                    MECGenerator.xml                    </config>
    <config alg="genie::GLRESGenerator">                  GLRESGenerator.xml                  </config>
    <config alg="genie::HENuElGenerator">                 HENuElGenerator.xml                 </config>
@@ -222,6 +223,7 @@
    <config alg="genie::MKSPPPXSec2020">                     MKSPPPXSec2020.xml                     </config>
    <config alg="genie::SPPXSec">                          SPPXSec.xml                          </config>
    <config alg="genie::H3AMNuGammaPXSec">                   H3AMNuGammaPXSec.xml                   </config>
+   <config alg="genie::NCGammaNonResPXSec">                 NCGammaNonResPXSec.xml                 </config>
    <config alg="genie::EmpiricalMECPXSec2015">              EmpiricalMECPXSec2015.xml              </config>
    <config alg="genie::NievesSimoVacasMECPXSec2016">        NievesSimoVacasMECPXSec2016.xml        </config>
    <config alg="genie::SuSAv2MECPXSec">                     SuSAv2MECPXSec.xml                     </config>

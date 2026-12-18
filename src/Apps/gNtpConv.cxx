@@ -764,7 +764,7 @@ void ConvertToGST(void)
     // Only for QEL/RES/DIS/COH/MEC events
     // Edit: Add in HNL events
     //
-    bool study_hadsyst = (is_qel || is_res || is_dis || is_coh || is_dfr || is_mec || is_singlek || is_hnl);
+    bool study_hadsyst = (is_qel || is_res || is_dis || is_coh || is_dfr || is_mec || is_singlek || is_hnl || is_amnugamma);
     
     //
     TObjArrayIter piter(&event);
