@@ -51,6 +51,11 @@ Delta-R3m1                    vec-double  Yes        Vlues for the R31 parameter
   </param_set>
 
 
+  <!-- As BeforeHadronTransport, with Delta(1232) -> N gamma vetoed in NC events (NCGamma generates it) -->
+  <param_set name="BeforeHadronTransportNoNCGamma">
+    <param type="bool" name="RunBeforeHadronTransport"> true  </param>
+    <param type="bool" name="InhibitNCDeltaRadiative">  true  </param>
+  </param_set>
   <param_set name="AfterHadronTransport">
     <param type="bool" name="RunBeforeHadronTransport"> false </param>
   </param_set>

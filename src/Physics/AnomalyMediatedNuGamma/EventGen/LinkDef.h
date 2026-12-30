@@ -8,6 +8,6 @@
 
 #pragma link C++ class genie::AMNuGammaInteractionListGenerator;
 #pragma link C++ class genie::AMNuGammaGenerator;
-#pragma link C++ class genie::NCGammaNonResGenerator;
+#pragma link C++ class genie::NCGammaGenerator;
 
 #endif

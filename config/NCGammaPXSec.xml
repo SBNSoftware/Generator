@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<alg_conf>
+
+<!--
+Configuration for genie::NCGammaPXSec: NC single-photon production off a nucleon
+at amplitude level. Nucleon pole, Delta(1232) (direct and crossed) and pi0 exchange
+follow Wang, Alvarez-Ruso and Nieves, PRC 89, 015503 (2014); omega and rho exchange
+follow R. J. Hill, PRD 81, 013008 (2010). Defaults are the values used there, except
+the N-Delta vector form factors (Lalakulich-Paschos instead of MAID; Wang et al.
+report negligible differences). N(1520) (direct and crossed) uses MAID2007 helicity
+amplitudes; by default the neutron amplitudes take the proton Q2 shape, which
+reproduces Wang et al.'s N(1520) curves (the MAID2007 neutron Q2 parameters give a
+~45% smaller proton-target contribution: a systematic). The in-medium direct Delta
+(Pauli-blocked width, Oset-Salcedo Im Sigma, free Delta mass) follows Wang et al.
+Sec. III.B and is averaged over the nuclear density profile in Integral(). Hill notes the omega/rho form factors are crude and
+should be varied over a generous range. Use with the Default+NCGamma list, which
+vetoes Delta -> N gamma in the RES decays for NC events.
+
+Name                          Type    Optional  Comment                                      Default
+.......................................................................................................
+WeinbergAngle                 double  No        from CommonParam (WeakInt)
+NCGamma-Ma                    double  Yes       nucleon axial dipole mass (GeV)              1.0
+NCGamma-Mv                    double  Yes       nucleon vector dipole mass (GeV)             0.84
+NCGamma-gA                    double  Yes       axial coupling                               1.267
+NCGamma-GEn-a, -GEn-b         double  Yes       G_E^n parametrization                        0.942, 4.61
+NCGamma-MDelta                double  Yes       Delta(1232) mass (GeV)                       1.232
+NCGamma-Delta-fstar           double  Yes       pi N Delta coupling (Delta width)            2.14
+NCGamma-Delta-C3V0/C4V0/C5V0  double  Yes       N-Delta vector couplings at q2 = 0           2.13, -1.51, 0.48
+NCGamma-Delta-Mv              double  Yes       N-Delta vector form factor mass (GeV)        0.84
+NCGamma-Delta-C5A0            double  Yes       N-Delta axial coupling C5A(0)                1.00
+NCGamma-Delta-Ma              double  Yes       N-Delta axial dipole mass (GeV)              0.93
+NCGamma-fpi                   double  Yes       pion decay constant (GeV)                    0.0924
+NCGamma-gOmegaNN              double  Yes       omega-N-N coupling                           10.
+NCGamma-gPrime                double  Yes       omega-Z-gamma coupling g' (3g'/2 = g_wNN)    6.6667
+NCGamma-gRho, -gRhoNN         double  Yes       rho-Z-gamma and rho-N-N couplings            6., 3.
+NCGamma-MAnom                 double  Yes       meson-Z-gamma form factor mass (GeV)         1.2
+NCGamma-LambdaNN              double  Yes       meson-N-N form factor mass (GeV)             1.5
+NCGamma-DoNP                  bool    Yes       nucleon pole + crossed pole                  true
+NCGamma-DoDelta               bool    Yes       Delta + crossed Delta                        true
+NCGamma-DoN1520               bool    Yes       N(1520) + crossed N(1520)                    true
+NCGamma-DeltaInMedium         bool    Yes       in-medium direct Delta on nuclear targets    true
+NCGamma-NRadial               int     Yes       radial points of the density average         8
+NCGamma-N1520-Width           double  Yes       N(1520) width at the pole (GeV)              0.115
+NCGamma-N1520-C5A0            double  Yes       N-N(1520) axial coupling                     -2.14
+NCGamma-N1520-Ma              double  Yes       N-N(1520) axial dipole mass (GeV)            1.0
+NCGamma-N1520-NeutronProtonQ2Shape bool Yes     neutron amplitudes use the proton Q2 shape   true
+NCGamma-DoPiEx                bool    Yes       t-channel pi0 exchange                       true
+NCGamma-DoOmegaEx             bool    Yes       t-channel omega exchange                     true
+NCGamma-DoRhoEx               bool    Yes       t-channel rho0 exchange                      true
+NCGamma-MesonInterference     bool    Yes       false: |omega+rho|^2 added separately        true
+NCGamma-DeltaInterference     bool    Yes       false: |Delta+CDelta|^2 added separately     true
+NCGamma-EgammaMin             double  Yes       photon energy cut (GeV), infrared cutoff     0.005
+NCGamma-IntRelTol             double  Yes       relative tolerance of Integral()             1E-3
+NCGamma-IntMaxEval            int     Yes       max evaluations per Integral()               4000000
+-->
+
+  <param_set name="Default">
+    <param type="string" name="CommonParam"> WeakInt </param>
+    <param type="double" name="NCGamma-EgammaMin"> 0.005 </param>
+  </param_set>
+
+</alg_conf>

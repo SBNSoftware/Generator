@@ -17,6 +17,12 @@ Name             Type     Optional   Comment               Default
      <param type="alg" name="Decayer-1">  genie::BaryonResonanceDecayer/BeforeHadronTransport  </param>
   </param_set>
 
+  <param_set name="BeforeHadronTransportNoNCGamma">
+     <param type="int" name="NDecayers">  2                                                           </param>
+     <param type="alg" name="Decayer-0">  genie::Pythia8Decayer2023/BeforeHadronTransport             </param>
+     <param type="alg" name="Decayer-1">  genie::BaryonResonanceDecayer/BeforeHadronTransportNoNCGamma </param>
+  </param_set>
+
   <param_set name="AfterHadronTransport">
      <param type="int" name="NDecayers">  2                                                    </param>
      <param type="alg" name="Decayer-0">  genie::Pythia8Decayer2023/AfterHadronTransport       </param>

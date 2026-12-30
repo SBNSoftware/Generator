@@ -93,7 +93,8 @@ private:
 
   std::vector<double> fW_max ;
 
-  double fFFScaling ;  // Scaling factor of the form factor of the Delta wrt to Q2
+  double fFFScaling ;
+  bool   fInhibitNCDeltaRadiative ;  // veto Delta(1232) -> N gamma in NC events (NCGamma models it)  // Scaling factor of the form factor of the Delta wrt to Q2
 
 };
 

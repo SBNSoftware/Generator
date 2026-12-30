@@ -19,5 +19,11 @@ Decayer          alg      No
 -->
   </param_set>
 
+  <!-- Delta(1232) -> N gamma vetoed in NC events: used by RES-NC-NOGAMMA with NC-GAMMA -->
+  <param_set name="NoNCGamma">
+     <param type="alg" name="Decayer">             genie::UnstableParticleDecayer/BeforeHadronTransportNoNCGamma  </param>
+     <param type="alg" name="PreTransportDecayer"> genie::UnstableParticleDecayer/BeforeHadronTransportNoNCGamma  </param>
+  </param_set>
+
 </alg_conf>
 

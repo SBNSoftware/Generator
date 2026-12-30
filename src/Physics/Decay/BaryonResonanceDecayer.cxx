@@ -26,6 +26,7 @@
 #include "Framework/GHEP/GHepStatus.h"
 #include "Framework/GHEP/GHepParticle.h"
 #include "Framework/GHEP/GHepRecord.h"
+#include "Framework/Interaction/Interaction.h"
 #include "Framework/Numerical/RandomGen.h"
 #include "Framework/Utils/PrintUtils.h"
 #include "Framework/Utils/StringUtils.h"
@@ -213,12 +214,23 @@ TDecayChannel * BaryonResonanceDecayer::SelectDecayChannel( int decay_particle_i
 
   double BR[nch], tot_BR = 0;
 
+  // With InhibitNCDeltaRadiative, Delta(1232) -> N gamma is vetoed in NC events:
+  // genie::NCGammaPXSec generates it at amplitude level (Default+NCGamma list)
+  const bool veto_radiative = fInhibitNCDeltaRadiative && event->Summary() &&
+    event->Summary()->ProcInfo().IsWeakNC() &&
+    ( decay_particle_pdg_code == kPdgP33m1232_DeltaP || decay_particle_pdg_code == kPdgP33m1232_Delta0 ) ;
+
   for(unsigned int ich = 0; ich < nch; ich++) {
 
     TDecayChannel * ch = (TDecayChannel *) actual_decay_list -> At(ich);
 
+    bool radiative = false ;
+    for ( int id = 0 ; id < ch->NDaughters() ; ++id ) if ( ch->DaughterPdgCode(id) == kPdgGamma ) radiative = true ;
+
     double fsmass = this->FinalStateMass(ch) ;
-    if ( fsmass < W ) {
+    if ( veto_radiative && radiative ) {
+      SLOG("ResonanceDecay", pINFO) << "Vetoing radiative channel " << ich << " in an NC event" ;
+    } else if ( fsmass < W ) {
 
       SLOG("ResonanceDecay", pDEBUG)
                 << "Using channel: " << ich
@@ -869,6 +881,8 @@ void BaryonResonanceDecayer::LoadConfig(void) {
   this -> GetParamDef( "Delta-ThetaOnly", fDeltaThetaOnly, true ) ;
 
   this -> GetParamDef( "DeltaDecayMaximumTolerance", fMaxTolerance, 0.0005 ) ;
+
+  this -> GetParamDef( "InhibitNCDeltaRadiative", fInhibitNCDeltaRadiative, false ) ;
 
   bool invalid_configuration = false ;
 

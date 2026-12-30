@@ -7,6 +7,6 @@
 #pragma link C++ namespace genie;
 
 #pragma link C++ class genie::H3AMNuGammaPXSec;
-#pragma link C++ class genie::NCGammaNonResPXSec;
+#pragma link C++ class genie::NCGammaPXSec;
 
 #endif

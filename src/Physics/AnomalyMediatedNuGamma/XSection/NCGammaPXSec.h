@@ -1,14 +1,19 @@
 //____________________________________________________________________________
 /*!
 
-\class    genie::NCGammaNonResPXSec
+\class    genie::NCGammaPXSec
 
-\brief    Non-resonant NC single-photon production, nu N -> nu N gamma:
-          nucleon-pole, crossed nucleon-pole and anomalous t-channel pi0
-          exchange terms of Wang, Alvarez-Ruso and Nieves, and the anomalous
-          t-channel omega and rho exchange terms of Hill. The Delta and N*
-          terms are left to the RES models (Delta -> N gamma decays), so
-          resonant/non-resonant interference is not included.
+\brief    NC single-photon production off a nucleon, nu N -> nu N gamma, at
+          amplitude level: nucleon pole and crossed pole, Delta(1232) and
+          crossed Delta (Wang, Alvarez-Ruso and Nieves), and anomalous
+          t-channel pi0 (Wang et al.), omega and rho (Hill) exchange, all
+          interfering. Used together with an NC-only veto of Delta -> N gamma
+          in the RES decays (event generator list Default+NCGamma) to avoid
+          double counting. Also includes N(1520) (direct and crossed) and an
+          optional in-medium direct Delta (Pauli-blocked width, Oset-Salcedo
+          Im Sigma) evaluated at the local nuclear density; Integral() averages
+          it over the nuclear density profile. N(1440) and N(1535) are omitted
+          (negligible in Wang et al.).
 
           XSec() returns d^5sigma / (dE_gamma dOmega_gamma dOmega_l) in the
           hit-nucleon rest frame (kPSEgOlOgfE). The final-state neutrino and
@@ -23,24 +28,24 @@
 */
 //____________________________________________________________________________
 
-#ifndef _NC_GAMMA_NONRES_PXSEC_H_
-#define _NC_GAMMA_NONRES_PXSEC_H_
+#ifndef _NC_GAMMA_PXSEC_H_
+#define _NC_GAMMA_PXSEC_H_
 
 #include <memory>
 
 #include <TVector3.h>
 
 #include "Framework/EventGen/XSecAlgorithmI.h"
-#include "Physics/AnomalyMediatedNuGamma/XSection/NCGammaNonResAmplitude.h"
+#include "Physics/AnomalyMediatedNuGamma/XSection/NCGammaAmplitude.h"
 
 namespace genie {
 
-class NCGammaNonResPXSec : public XSecAlgorithmI {
+class NCGammaPXSec : public XSecAlgorithmI {
 
 public:
-  NCGammaNonResPXSec();
-  NCGammaNonResPXSec(string config);
-  virtual ~NCGammaNonResPXSec();
+  NCGammaPXSec();
+  NCGammaPXSec(string config);
+  virtual ~NCGammaPXSec();
 
   // XSecAlgorithmI interface
   double XSec            (const Interaction * i, KinePhaseSpace_t k) const;
@@ -54,7 +59,12 @@ public:
   /// Free-nucleon d^5sigma/(dE_gamma dOmega_gamma dOmega_l) in the nucleon
   /// rest frame, for a neutrino of energy Ev along +z. Zero below EgammaMin.
   double FreeNucleonD5XSec(int nucleon_pdg, bool antinu, double Ev,
-                           const TVector3 & kgamma, const TVector3 & nhat_l) const;
+                           const TVector3 & kgamma, const TVector3 & nhat_l,
+                           double density = 0.) const;
+
+  /// Local nucleon density [fm^-3] at the hit-nucleon radius stored in the
+  /// interaction, or 0 if the in-medium Delta is off or the target is free.
+  double LocalDensity(const Interaction * i) const;
 
   /// Kinematics (E_l, N' 4-momentum) matching FreeNucleonD5XSec.
   ncgamma::Kine FreeNucleonKine(double Ev, const TVector3 & kgamma,
@@ -66,11 +76,13 @@ public:
 private:
   void LoadConfig(void);
 
-  std::unique_ptr<ncgamma::NCGammaNonResAmplitude> fAmp;
+  std::unique_ptr<ncgamma::NCGammaAmplitude> fAmp;
   double fEgammaMin;   ///< photon energy cut (infrared divergence), GeV
   double fIntRelTol;   ///< relative tolerance of the 4-d integration
   int    fIntMaxEval;  ///< max integrand evaluations per Integral() call
+  bool   fInMedium;    ///< in-medium direct Delta
+  int    fNRadial;     ///< radial quadrature points for the density average in Integral()
 };
 
 }       // genie namespace
-#endif  // _NC_GAMMA_NONRES_PXSEC_H_
+#endif  // _NC_GAMMA_PXSEC_H_
